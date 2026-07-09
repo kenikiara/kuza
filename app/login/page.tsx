@@ -32,18 +32,18 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#0b3d2e] px-6">
+    <main className="flex min-h-screen items-center justify-center bg-[#f5f5f5] px-6">
       <div className="w-full max-w-md">
         <Link
           href="/"
-          className="mb-8 flex items-center justify-center gap-2 text-2xl font-bold text-[#f7f3e8]"
+          className="mb-8 flex items-center justify-center gap-2 text-2xl font-extrabold text-[#030303]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#e8b64c] font-black text-[#0b3d2e]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#006fff] font-black text-white">
             K
           </span>
           Kuza
         </Link>
-        <div className="rounded-2xl bg-white p-8 shadow-2xl">
+        <div className="rounded-2xl border border-black/5 bg-white p-8 shadow-[0_20px_60px_rgba(3,3,3,0.08)]">
           <h1 className="text-xl font-bold text-gray-900">Welcome</h1>
           <p className="mt-1 text-sm text-gray-500">
             Sign in to build and manage your stores.
@@ -82,7 +82,7 @@ export default function LoginPage() {
                 placeholder="Your name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none focus:border-[#0b3d2e]"
+                className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none focus:border-[#006fff]"
               />
               <input
                 required
@@ -90,11 +90,11 @@ export default function LoginPage() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none focus:border-[#0b3d2e]"
+                className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm text-gray-900 outline-none focus:border-[#006fff]"
               />
               <button
                 disabled={busy}
-                className="w-full rounded-xl bg-[#0b3d2e] py-3 font-bold text-white transition hover:brightness-125 disabled:opacity-50"
+                className="w-full rounded-xl bg-[#006fff] py-3 font-bold text-white transition hover:brightness-125 disabled:opacity-50"
               >
                 {busy ? "Signing in…" : "Sign in"}
               </button>
@@ -102,8 +102,17 @@ export default function LoginPage() {
           )}
           {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
         </div>
-        <p className="mt-6 text-center text-xs text-white/50">
+        <p className="mt-6 text-center text-xs text-black/40">
           By continuing you agree to Kuza's terms. Your stores stay yours.
+          <br />
+          Made by{" "}
+          <a
+            href="https://kendesigners.com"
+            target="_blank"
+            className="font-semibold text-[#006fff] hover:underline"
+          >
+            kendesigners.com
+          </a>
         </p>
       </div>
     </main>

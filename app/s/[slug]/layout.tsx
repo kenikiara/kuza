@@ -105,7 +105,14 @@ export default async function StorefrontLayout({
         </p>
         <p className="mt-1">{content.footerTagline}</p>
         <p className="mt-4 text-xs opacity-60">
-          Powered by <Link href="/" className="underline">Kuza</Link>
+          Powered by <Link href="/" className="underline">Kuza</Link> · Made by{" "}
+          <a
+            href="https://kendesigners.com"
+            target="_blank"
+            className="underline"
+          >
+            kendesigners.com
+          </a>
         </p>
       </footer>
     </div>

@@ -129,7 +129,7 @@ export default function NewStoreWizard() {
   if (step === "generating") {
     return (
       <div className="mx-auto max-w-md py-20 text-center">
-        <div className="mx-auto mb-8 flex h-16 w-16 animate-pulse-soft items-center justify-center rounded-2xl bg-[#0b3d2e] text-2xl font-black text-[#e8b64c]">
+        <div className="mx-auto mb-8 flex h-16 w-16 animate-pulse-soft items-center justify-center rounded-2xl bg-[#006fff] text-2xl font-black text-[#ffffff]">
           K
         </div>
         <h1 className="text-xl font-bold text-gray-900">
@@ -172,7 +172,7 @@ export default function NewStoreWizard() {
               setMode("text");
               setStep("interview");
             }}
-            className="rounded-2xl border-2 border-transparent bg-white p-8 text-left shadow-sm ring-1 ring-black/5 transition hover:border-[#0b3d2e]"
+            className="rounded-2xl border-2 border-transparent bg-white p-8 text-left shadow-sm ring-1 ring-black/5 transition hover:border-[#006fff]"
           >
             <div className="text-3xl">💬</div>
             <h2 className="mt-3 font-bold text-gray-900">
@@ -185,7 +185,7 @@ export default function NewStoreWizard() {
           </button>
           <button
             onClick={() => fileRef.current?.click()}
-            className="rounded-2xl border-2 border-transparent bg-white p-8 text-left shadow-sm ring-1 ring-black/5 transition hover:border-[#0b3d2e]"
+            className="rounded-2xl border-2 border-transparent bg-white p-8 text-left shadow-sm ring-1 ring-black/5 transition hover:border-[#006fff]"
           >
             <div className="text-3xl">🖼️</div>
             <h2 className="mt-3 font-bold text-gray-900">
@@ -230,7 +230,7 @@ export default function NewStoreWizard() {
             <div className="mt-4 flex gap-3">
               <button
                 onClick={() => setStep("interview")}
-                className="rounded-full bg-[#0b3d2e] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-125"
+                className="rounded-full bg-[#006fff] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-125"
               >
                 Yes, looks right →
               </button>
@@ -272,7 +272,7 @@ export default function NewStoreWizard() {
             value={businessName}
             onChange={(e) => setBusinessName(e.target.value)}
             placeholder="e.g. Zawadi Naturals"
-            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#0b3d2e]"
+            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#006fff]"
           />
         </div>
 
@@ -285,7 +285,7 @@ export default function NewStoreWizard() {
             onChange={(e) => setDescription(e.target.value)}
             placeholder="e.g. handmade body scrubs and natural skincare"
             rows={2}
-            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#0b3d2e]"
+            className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#006fff]"
           />
         </div>
 
@@ -300,7 +300,7 @@ export default function NewStoreWizard() {
                 onClick={() => setCategory(c.key)}
                 className={`rounded-xl border px-2 py-2.5 text-xs font-medium transition ${
                   category === c.key
-                    ? "border-[#0b3d2e] bg-[#0b3d2e] text-white"
+                    ? "border-[#006fff] bg-[#006fff] text-white"
                     : "border-gray-300 bg-white text-gray-600 hover:border-gray-400"
                 }`}
               >
@@ -320,7 +320,7 @@ export default function NewStoreWizard() {
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="e.g. Nairobi"
-              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#0b3d2e]"
+              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#006fff]"
             />
           </div>
           <div>
@@ -332,7 +332,7 @@ export default function NewStoreWizard() {
               value={whatsapp}
               onChange={(e) => setWhatsapp(e.target.value)}
               placeholder="e.g. 0712 345 678"
-              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#0b3d2e]"
+              className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-[#006fff]"
             />
           </div>
         </div>
@@ -350,7 +350,7 @@ export default function NewStoreWizard() {
             type="checkbox"
             checked={wantMpesa}
             onChange={(e) => setWantMpesa(e.target.checked)}
-            className="h-5 w-5 accent-[#0b3d2e]"
+            className="h-5 w-5 accent-[#006fff]"
           />
         </label>
 
@@ -368,7 +368,7 @@ export default function NewStoreWizard() {
             type="checkbox"
             checked={hasDomain}
             onChange={(e) => setHasDomain(e.target.checked)}
-            className="h-5 w-5 accent-[#0b3d2e]"
+            className="h-5 w-5 accent-[#006fff]"
           />
         </label>
 
@@ -377,7 +377,7 @@ export default function NewStoreWizard() {
         <button
           disabled={!canSubmit}
           onClick={generate}
-          className="w-full rounded-full bg-[#0b3d2e] py-3.5 font-bold text-white transition hover:brightness-125 disabled:opacity-40"
+          className="w-full rounded-full bg-[#006fff] py-3.5 font-bold text-white transition hover:brightness-125 disabled:opacity-40"
         >
           Build my store ✨
         </button>

@@ -237,7 +237,7 @@ export default function Studio({
           <a
             href={previewUrl}
             target="_blank"
-            className="mt-0.5 inline-block text-sm text-[#0b3d2e] underline-offset-2 hover:underline"
+            className="mt-0.5 inline-block text-sm text-[#006fff] underline-offset-2 hover:underline"
           >
             {site.status === "live" && site.deployedUrl ? site.deployedUrl : `Preview: ${previewUrl}`} ↗
           </a>
@@ -248,7 +248,7 @@ export default function Studio({
               key={t.key}
               onClick={() => setTab(t.key)}
               className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
-                tab === t.key ? "bg-[#0b3d2e] text-white" : "bg-white text-gray-600 ring-1 ring-black/10 hover:bg-gray-50"
+                tab === t.key ? "bg-[#006fff] text-white" : "bg-white text-gray-600 ring-1 ring-black/10 hover:bg-gray-50"
               }`}
             >
               {t.label}
@@ -321,7 +321,7 @@ export default function Studio({
                   key={i}
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm ${
                     m.role === "you"
-                      ? "ml-auto bg-[#0b3d2e] text-white"
+                      ? "ml-auto bg-[#006fff] text-white"
                       : "bg-gray-100 text-gray-800"
                   }`}
                 >
@@ -340,11 +340,11 @@ export default function Studio({
                   value={editText}
                   onChange={(e) => setEditText(e.target.value)}
                   placeholder="e.g. make the buttons gold"
-                  className="flex-1 rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#0b3d2e]"
+                  className="flex-1 rounded-xl border border-gray-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#006fff]"
                 />
                 <button
                   disabled={editBusy || !editText.trim()}
-                  className="rounded-xl bg-[#0b3d2e] px-4 font-bold text-white disabled:opacity-40"
+                  className="rounded-xl bg-[#006fff] px-4 font-bold text-white disabled:opacity-40"
                 >
                   →
                 </button>
@@ -366,7 +366,7 @@ export default function Studio({
             </div>
             <button
               onClick={() => setShowAdd((v) => !v)}
-              className="rounded-full bg-[#0b3d2e] px-4 py-2 text-sm font-semibold text-white hover:brightness-125"
+              className="rounded-full bg-[#006fff] px-4 py-2 text-sm font-semibold text-white hover:brightness-125"
             >
               {showAdd ? "Cancel" : "+ Add product"}
             </button>
@@ -375,16 +375,16 @@ export default function Studio({
           {showAdd && (
             <form onSubmit={addProduct} className="mb-6 grid gap-3 rounded-xl bg-gray-50 p-4 md:grid-cols-2">
               <input required placeholder="Product name" value={pName} onChange={(e) => setPName(e.target.value)}
-                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#0b3d2e]" />
+                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#006fff]" />
               <input required type="number" min="1" step="0.01" placeholder={`Price (${site.currency})`} value={pPrice} onChange={(e) => setPPrice(e.target.value)}
-                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#0b3d2e]" />
+                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#006fff]" />
               <input placeholder="Category (optional)" value={pCat} onChange={(e) => setPCat(e.target.value)}
-                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#0b3d2e]" />
+                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#006fff]" />
               <input placeholder="Image URL (optional — we'll design one if empty)" value={pImg} onChange={(e) => setPImg(e.target.value)}
-                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#0b3d2e]" />
+                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#006fff]" />
               <textarea placeholder="Short description" value={pDesc} onChange={(e) => setPDesc(e.target.value)} rows={2}
-                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#0b3d2e] md:col-span-2" />
-              <button disabled={pBusy} className="rounded-lg bg-[#0b3d2e] py-2.5 text-sm font-bold text-white disabled:opacity-50 md:col-span-2">
+                className="rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-[#006fff] md:col-span-2" />
+              <button disabled={pBusy} className="rounded-lg bg-[#006fff] py-2.5 text-sm font-bold text-white disabled:opacity-50 md:col-span-2">
                 {pBusy ? "Adding…" : "Add product"}
               </button>
             </form>
@@ -496,7 +496,7 @@ export default function Studio({
                   onClick={() => setMpesaType(t)}
                   className={`rounded-xl border p-3 text-sm font-semibold capitalize transition ${
                     mpesaType === t
-                      ? "border-[#0b3d2e] bg-[#0b3d2e] text-white"
+                      ? "border-[#006fff] bg-[#006fff] text-white"
                       : "border-gray-300 text-gray-600 hover:border-gray-400"
                   }`}
                 >
@@ -512,10 +512,10 @@ export default function Studio({
                 value={shortcode}
                 onChange={(e) => setShortcode(e.target.value)}
                 placeholder="e.g. 123456"
-                className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#0b3d2e]"
+                className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#006fff]"
               />
             </div>
-            <button className="rounded-full bg-[#0b3d2e] px-6 py-2.5 text-sm font-bold text-white hover:brightness-125">
+            <button className="rounded-full bg-[#006fff] px-6 py-2.5 text-sm font-bold text-white hover:brightness-125">
               {paySaved ? "✓ Saved" : "Save payment details"}
             </button>
           </form>
@@ -552,7 +552,7 @@ export default function Studio({
               <button
                 onClick={deploy}
                 disabled={deployBusy}
-                className="mt-5 w-full rounded-full bg-[#0b3d2e] py-3.5 font-bold text-white transition hover:brightness-125 disabled:opacity-60"
+                className="mt-5 w-full rounded-full bg-[#006fff] py-3.5 font-bold text-white transition hover:brightness-125 disabled:opacity-60"
               >
                 {deployBusy ? deployMsg || "Publishing…" : "Publish my store →"}
               </button>
@@ -568,7 +568,7 @@ export default function Studio({
             </p>
             <a
               href={`/api/sites/${site.id}/export`}
-              className="mt-5 block w-full rounded-full border-2 border-[#0b3d2e] py-3 text-center font-bold text-[#0b3d2e] transition hover:bg-[#0b3d2e] hover:text-white"
+              className="mt-5 block w-full rounded-full border-2 border-[#006fff] py-3 text-center font-bold text-[#006fff] transition hover:bg-[#006fff] hover:text-white"
             >
               Download website package (.zip)
             </a>

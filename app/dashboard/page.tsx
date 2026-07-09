@@ -30,7 +30,7 @@ export default async function Dashboard() {
 
       {sites.length === 0 ? (
         <div className="rounded-2xl border-2 border-dashed border-gray-300 bg-white p-16 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0b3d2e]/5 text-2xl">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#006fff]/5 text-2xl">
             🏪
           </div>
           <h2 className="text-lg font-bold text-gray-900">
@@ -42,7 +42,7 @@ export default async function Dashboard() {
           </p>
           <Link
             href="/dashboard/new"
-            className="mt-6 inline-block rounded-full bg-[#0b3d2e] px-6 py-3 font-semibold text-white transition hover:brightness-125"
+            className="mt-6 inline-block rounded-full bg-[#006fff] px-6 py-3 font-semibold text-white transition hover:brightness-125"
           >
             Build my first store →
           </Link>

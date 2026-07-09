@@ -3,17 +3,17 @@ import { getCurrentUser } from "@/lib/session";
 
 const steps = [
   {
-    n: "1",
+    n: "01",
     title: "Tell us about your business",
     body: "Answer a few plain-language questions — or just upload a picture of a design you love.",
   },
   {
-    n: "2",
+    n: "02",
     title: "Watch your store appear",
     body: "Kuza designs your site, writes your copy, stocks a starter catalog and bakes in SEO. In minutes, not weeks.",
   },
   {
-    n: "3",
+    n: "03",
     title: "Sell with M-Pesa, today",
     body: "One button to go live. Customers pay by STK push straight to your till. You just share the link.",
   },
@@ -49,53 +49,58 @@ const features = [
 export default async function Landing() {
   const user = await getCurrentUser();
   return (
-    <main className="min-h-screen bg-[#0b3d2e] text-[#f7f3e8]">
+    <main className="min-h-screen bg-white text-[#030303]">
       {/* Nav */}
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <div className="flex items-center gap-2 text-xl font-bold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e8b64c] font-black text-[#0b3d2e]">
-            K
-          </span>
-          Kuza
-        </div>
-        <div className="flex items-center gap-4 text-sm">
-          {user ? (
-            <Link
-              href="/dashboard"
-              className="rounded-full bg-[#e8b64c] px-5 py-2 font-semibold text-[#0b3d2e] transition hover:brightness-110"
-            >
-              Open dashboard
-            </Link>
-          ) : (
-            <>
-              <Link href="/login" className="opacity-80 hover:opacity-100">
-                Sign in
-              </Link>
+      <nav className="sticky top-0 z-50 border-b border-black/5 bg-white/85 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+          <div className="flex items-center gap-2 text-xl font-extrabold tracking-tight">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#006fff] font-black text-white">
+              K
+            </span>
+            Kuza
+          </div>
+          <div className="flex items-center gap-4 text-sm">
+            {user ? (
               <Link
-                href="/login"
-                className="rounded-full bg-[#e8b64c] px-5 py-2 font-semibold text-[#0b3d2e] transition hover:brightness-110"
+                href="/dashboard"
+                className="rounded-full bg-[#006fff] px-5 py-2 font-semibold text-white shadow-[0_8px_24px_var(--kd-glow)] transition hover:brightness-110"
               >
-                Start free
+                Open dashboard
               </Link>
-            </>
-          )}
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="font-medium text-black/60 hover:text-black"
+                >
+                  Sign in
+                </Link>
+                <Link
+                  href="/login"
+                  className="rounded-full bg-[#006fff] px-5 py-2 font-semibold text-white shadow-[0_8px_24px_var(--kd-glow)] transition hover:brightness-110"
+                >
+                  Start free
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 text-center">
-        <p className="animate-fade-up mb-5 inline-block rounded-full border border-[#e8b64c]/40 px-4 py-1.5 text-xs font-medium tracking-wide text-[#e8b64c]">
-          KUZA — Swahili for “grow”
+      <section className="mx-auto max-w-6xl px-6 pb-20 pt-20 text-center">
+        <p className="animate-fade-up mb-6 inline-block rounded-full border border-[#006fff]/25 bg-[#006fff]/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#006fff]">
+          KUZA — SWAHILI FOR “GROW”
         </p>
         <h1
-          className="animate-fade-up mx-auto max-w-3xl text-5xl font-black leading-tight tracking-tight md:text-6xl"
+          className="animate-fade-up mx-auto max-w-3xl text-5xl font-black leading-[1.05] tracking-tight md:text-6xl"
           style={{ animationDelay: "0.05s" }}
         >
-          From <span className="text-[#e8b64c]">“I have an idea”</span> to a
+          From <span className="text-[#006fff]">“I have an idea”</span> to a
           live online store. In minutes.
         </h1>
         <p
-          className="animate-fade-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed opacity-80"
+          className="animate-fade-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black/60"
           style={{ animationDelay: "0.1s" }}
         >
           Describe your business — or upload a design you love — and Kuza
@@ -108,13 +113,13 @@ export default async function Landing() {
         >
           <Link
             href={user ? "/dashboard/new" : "/login"}
-            className="rounded-full bg-[#e8b64c] px-8 py-3.5 text-base font-bold text-[#0b3d2e] shadow-lg shadow-black/30 transition hover:brightness-110"
+            className="rounded-full bg-[#006fff] px-8 py-3.5 text-base font-bold text-white shadow-[0_12px_32px_var(--kd-glow)] transition hover:-translate-y-0.5 hover:brightness-110"
           >
             Build my store →
           </Link>
           <a
             href="#how"
-            className="rounded-full border border-white/20 px-8 py-3.5 text-base font-semibold transition hover:border-white/50"
+            className="rounded-full border border-black/15 px-8 py-3.5 text-base font-semibold text-[#030303] transition hover:border-black/40"
           >
             How it works
           </a>
@@ -132,7 +137,7 @@ export default async function Landing() {
           ].map((t) => (
             <div
               key={t.label}
-              className="overflow-hidden rounded-xl border border-white/10 shadow-2xl"
+              className="overflow-hidden rounded-xl border border-black/10 shadow-xl"
               style={{ background: t.bg }}
             >
               <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
@@ -161,22 +166,22 @@ export default async function Landing() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="bg-[#f7f3e8] px-6 py-20 text-[#0b3d2e]">
+      <section id="how" className="bg-[#f5f5f5] px-6 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-black tracking-tight md:text-4xl">
-            Three steps. Zero code.
+            Three steps. <span className="text-[#006fff]">Zero code.</span>
           </h2>
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((s) => (
               <div
                 key={s.n}
-                className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-black/5"
+                className="rounded-2xl border border-black/5 bg-white p-8 transition hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(3,3,3,0.08)]"
               >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#0b3d2e] font-bold text-[#e8b64c]">
+                <div className="text-4xl font-black tracking-tight text-[#006fff]">
                   {s.n}
                 </div>
-                <h3 className="text-lg font-bold">{s.title}</h3>
-                <p className="mt-2 leading-relaxed text-black/60">{s.body}</p>
+                <h3 className="mt-4 text-lg font-bold">{s.title}</h3>
+                <p className="mt-2 leading-relaxed text-black/55">{s.body}</p>
               </div>
             ))}
           </div>
@@ -188,16 +193,16 @@ export default async function Landing() {
         <div className="mx-auto max-w-6xl">
           <h2 className="text-center text-3xl font-black tracking-tight md:text-4xl">
             Everything a real store needs.{" "}
-            <span className="text-[#e8b64c]">Nothing you have to build.</span>
+            <span className="text-[#006fff]">Nothing you have to build.</span>
           </h2>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {features.map((f) => (
               <div
                 key={f.title}
-                className="rounded-2xl border border-white/10 bg-white/5 p-7 transition hover:border-[#e8b64c]/40"
+                className="rounded-2xl border border-black/8 bg-white p-7 transition hover:-translate-y-1 hover:border-[#006fff]/40 hover:shadow-[0_20px_50px_rgba(0,111,255,0.10)]"
               >
-                <h3 className="font-bold text-[#e8b64c]">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed opacity-75">
+                <h3 className="font-bold text-[#006fff]">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-black/55">
                   {f.body}
                 </p>
               </div>
@@ -208,24 +213,42 @@ export default async function Landing() {
 
       {/* CTA */}
       <section className="px-6 pb-24">
-        <div className="mx-auto max-w-3xl rounded-3xl bg-[#e8b64c] p-12 text-center text-[#0b3d2e]">
+        <div className="mx-auto max-w-3xl rounded-3xl bg-[#006fff] p-12 text-center text-white shadow-[0_30px_80px_var(--kd-glow)]">
           <h2 className="text-3xl font-black tracking-tight">
             Your store could be live before lunch.
           </h2>
-          <p className="mt-3 font-medium opacity-80">
+          <p className="mt-3 font-medium opacity-85">
             Free to build. Pay only when you're ready to grow.
           </p>
           <Link
             href={user ? "/dashboard/new" : "/login"}
-            className="mt-7 inline-block rounded-full bg-[#0b3d2e] px-9 py-3.5 font-bold text-[#f7f3e8] transition hover:brightness-125"
+            className="mt-7 inline-block rounded-full bg-white px-9 py-3.5 font-bold text-[#006fff] transition hover:-translate-y-0.5"
           >
             Start building free →
           </Link>
         </div>
       </section>
 
-      <footer className="border-t border-white/10 px-6 py-8 text-center text-sm opacity-60">
-        Kuza — built for African entrepreneurs. M-Pesa ready. SEO first.
+      <footer className="bg-[#030303] px-6 py-10 text-sm text-white/60">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 text-center">
+          <div className="flex items-center gap-2 font-extrabold text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#006fff] text-sm font-black text-white">
+              K
+            </span>
+            Kuza
+          </div>
+          <p>Built for African entrepreneurs · M-Pesa ready · SEO first</p>
+          <p>
+            Made by{" "}
+            <a
+              href="https://kendesigners.com"
+              target="_blank"
+              className="font-semibold text-[#006fff] hover:underline"
+            >
+              kendesigners.com
+            </a>
+          </p>
+        </div>
       </footer>
     </main>
   );

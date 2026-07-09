@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --kuza-green: #0b3d2e;
-  --kuza-gold: #e8b64c;
+  /* Ken Designers design language */
+  --kd-black: #030303;
+  --kd-ink: #101014;
+  --kd-blue: #006fff;
+  --kd-glow: rgba(0, 111, 255, 0.35);
+  --kd-gray: #f5f5f5;
 }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 @keyframes fadeUp {
