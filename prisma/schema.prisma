@@ -1,0 +1,103 @@
+// Kuza data model. SQLite for local dev; switch provider to "postgresql"
+// (e.g. Supabase/Neon) for production — all JSON is stored as String so the
+// schema is portable across both.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  image     String?
+  createdAt DateTime @default(now())
+  sites     Site[]
+}
+
+model Site {
+  id          String   @id @default(cuid())
+  ownerId     String
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  slug        String   @unique
+  // draft | generating | live
+  status      String   @default("draft")
+  // structured interview answers (JSON string)
+  interview   String   @default("{}")
+  // design tokens: palette, fonts, radius (JSON string)
+  theme       String   @default("{}")
+  // generated page content: hero, about, features... (JSON string)
+  content     String   @default("{}")
+  // seo: title, description, keywords (JSON string)
+  seo         String   @default("{}")
+  // payments: { mpesa: {type, shortcode}, stripe: {...} } (JSON string)
+  payments    String   @default("{}")
+  city        String   @default("")
+  whatsapp    String   @default("")
+  currency    String   @default("KES")
+  deployedUrl String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  products    Product[]
+  orders      Order[]
+  edits       EditLog[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  siteId      String
+  site        Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  name        String
+  slug        String
+  description String   @default("")
+  // price in minor units (cents / KES cents)
+  price       Int
+  imageUrl    String   @default("")
+  category    String   @default("")
+  stock       Int      @default(10)
+  active      Boolean  @default(true)
+  // SEO per product
+  metaTitle   String   @default("")
+  metaDesc    String   @default("")
+  altText     String   @default("")
+  createdAt   DateTime @default(now())
+
+  @@unique([siteId, slug])
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  siteId        String
+  site          Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  customerName  String
+  phone         String
+  email         String   @default("")
+  address       String   @default("")
+  // [{productId, name, price, qty}] (JSON string)
+  items         String
+  total         Int
+  // pending | paid | failed | fulfilled
+  status        String   @default("pending")
+  // mpesa | stripe | cod
+  paymentMethod String   @default("mpesa")
+  mpesaRef      String   @default("")
+  // eTIMS compliance fields (Kenyan tax receipts)
+  kraPin        String   @default("")
+  receiptNumber String   @default("")
+  createdAt     DateTime @default(now())
+}
+
+model EditLog {
+  id        String   @id @default(cuid())
+  siteId    String
+  site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  request   String
+  summary   String
+  createdAt DateTime @default(now())
+}

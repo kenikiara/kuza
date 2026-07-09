@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuza — Turn your business idea into a live online store in minutes</title>
+<meta name="description" content="Kuza is the AI store builder made for African entrepreneurs. Describe your business or upload a design you love — get a live, SEO-ready ecommerce site with M-Pesa checkout. No code, no jargon.">
+<meta property="og:title" content="Kuza — From idea to online store, in minutes">
+<meta property="og:description" content="AI-built ecommerce stores with M-Pesa checkout and Google-ready SEO. No code. Works from your phone.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b3d2e'/%3E%3Ctext x='50' y='72' font-size='62' font-weight='900' font-family='Georgia' text-anchor='middle' fill='%23e8b64c'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0b3d2e; --green-2:#0e4a38; --green-deep:#07291f;
+  --gold:#e8b64c; --gold-soft:#f3d491;
+  --cream:#f7f3e8; --ink:#10231c; --muted:#6b7f77;
+  --radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--green);color:var(--cream);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:16px 34px;border-radius:999px;font-weight:800;font-size:16px;transition:.2s;cursor:pointer;border:0}
+.btn-gold{background:var(--gold);color:var(--green);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.btn-gold:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(247,243,232,.3);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.pill{display:inline-block;border:1px solid rgba(232,182,76,.45);color:var(--gold);border-radius:999px;padding:7px 18px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,61,46,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(247,243,232,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.logo .k{width:34px;height:34px;border-radius:9px;background:var(--gold);color:var(--green);display:grid;place-items:center;font-family:Georgia,serif;font-weight:900;font-size:19px}
+.nav-links{display:flex;gap:28px;align-items:center;font-size:14.5px}
+.nav-links a{opacity:.8}.nav-links a:hover{opacity:1}
+.nav-links .btn{padding:11px 22px;font-size:14px}
+@media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;padding:96px 0 60px;text-align:center}
+.hero:before{content:"";position:absolute;inset:-40% -20% auto;height:120%;background:radial-gradient(60% 55% at 50% 0%,rgba(232,182,76,.16),transparent 70%);pointer-events:none}
+.hero h1{font-size:clamp(40px,6.4vw,74px);line-height:1.06;letter-spacing:-.025em;font-weight:900;max-width:900px;margin:26px auto 0}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero h1 em svg{position:absolute;left:0;right:0;bottom:-10px;width:100%}
+.hero p.lead{max-width:640px;margin:26px auto 0;font-size:19px;opacity:.82}
+.hero-ctas{margin-top:38px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.hero-note{margin-top:16px;font-size:13.5px;opacity:.55}
+
+/* browser mock */
+.mockwrap{margin:70px auto 0;max-width:960px;perspective:1400px}
+.browser{background:#0d1321;border:1px solid rgba(247,243,232,.12);border-radius:16px;overflow:hidden;box-shadow:0 50px 120px rgba(0,0,0,.5);transform:rotateX(4deg);transition:transform .6s}
+.mockwrap:hover .browser{transform:rotateX(0)}
+.browser .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid rgba(247,243,232,.08)}
+.browser .dot{width:11px;height:11px;border-radius:50%;background:rgba(247,243,232,.18)}
+.browser .dot:nth-child(1){background:#e0655a}.browser .dot:nth-child(2){background:#e8b64c}.browser .dot:nth-child(3){background:#4caf7d}
+.browser .url{flex:1;margin-left:10px;background:rgba(247,243,232,.07);border-radius:8px;padding:6px 14px;font-size:12px;color:rgba(247,243,232,.55);text-align:left}
+.storefront{display:grid;grid-template-columns:1fr 340px;min-height:420px}
+@media(max-width:820px){.storefront{grid-template-columns:1fr}}
+.sf-main{padding:38px;background:linear-gradient(160deg,#0d1321,#141d33);text-align:left}
+.sf-badge{display:inline-block;background:rgba(212,175,55,.15);color:#d4af37;font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px;letter-spacing:.1em}
+.sf-main h3{font-size:34px;color:#f5f1e8;margin-top:16px;line-height:1.15}
+.sf-main p{color:#9aa3b5;font-size:14px;margin-top:12px;max-width:340px}
+.sf-cta{display:inline-block;margin-top:22px;background:#d4af37;color:#141414;font-weight:800;font-size:14px;padding:12px 26px;border-radius:6px}
+.sf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.sf-card{background:rgba(247,243,232,.05);border:1px solid rgba(247,243,232,.08);border-radius:10px;padding:12px}
+.sf-thumb{height:64px;border-radius:7px;background:linear-gradient(135deg,#d4af37,#1a2238);opacity:.85}
+.sf-card b{display:block;font-size:12.5px;color:#f5f1e8;margin-top:9px}
+.sf-card span{font-size:12px;color:#d4af37;font-weight:700}
+.sf-side{background:#101828;border-left:1px solid rgba(247,243,232,.08);padding:26px;display:flex;flex-direction:column;text-align:left}
+@media(max-width:820px){.sf-side{border-left:0;border-top:1px solid rgba(247,243,232,.08)}}
+.sf-side .title{font-size:12px;font-weight:800;letter-spacing:.1em;color:rgba(247,243,232,.5);text-transform:uppercase}
+.chat{margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.msg{padding:10px 14px;border-radius:14px;max-width:90%}
+.msg.you{align-self:flex-end;background:var(--gold);color:var(--green);font-weight:600;border-bottom-right-radius:4px}
+.msg.kuza{align-self:flex-start;background:rgba(247,243,232,.08);color:#e6e2d6;border-bottom-left-radius:4px}
+.typing{display:inline-flex;gap:4px;align-items:center}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa3b5;animation:blink 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* stats strip */
+.stats{border-top:1px solid rgba(247,243,232,.08);border-bottom:1px solid rgba(247,243,232,.08);margin-top:80px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:34px;padding-bottom:34px;text-align:center}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+.stat b{display:block;font-size:30px;color:var(--gold);font-family:Georgia,serif}
+.stat span{font-size:13px;opacity:.6}
+
+/* sections */
+section{padding:96px 0}
+.kicker{text-align:center}
+.h2{font-size:clamp(30px,4.2vw,46px);font-weight:900;letter-spacing:-.02em;text-align:center;line-height:1.15;margin-top:18px}
+.h2 .g{color:var(--gold)}
+.sub{max-width:620px;margin:18px auto 0;text-align:center;opacity:.75;font-size:17px}
+
+/* problem/solution */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.panel{border-radius:var(--radius);padding:36px}
+.panel.bad{background:rgba(0,0,0,.25);border:1px solid rgba(247,243,232,.08)}
+.panel.good{background:var(--cream);color:var(--ink)}
+.panel h3{font-size:22px;margin-bottom:18px}
+.panel ul{list-style:none;display:flex;flex-direction:column;gap:13px;font-size:15.5px}
+.panel.bad li{opacity:.75}
+.panel li{padding-left:30px;position:relative}
+.panel.bad li:before{content:"✕";position:absolute;left:0;color:#e0655a;font-weight:800}
+.panel.good li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.panel .price-tag{margin-top:22px;font-size:13.5px;opacity:.6}
+.panel.good .price-tag{opacity:.65}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{background:rgba(247,243,232,.04);border:1px solid rgba(247,243,232,.09);border-radius:var(--radius);padding:32px;transition:.25s}
+.step:hover{border-color:rgba(232,182,76,.5);transform:translateY(-4px)}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px;font-family:Georgia,serif}
+.step h3{font-size:19px;margin-top:18px}
+.step p{font-size:14.5px;opacity:.72;margin-top:8px}
+.step .eg{margin-top:16px;background:rgba(0,0,0,.3);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--gold-soft);font-style:italic}
+
+/* features */
+.features{background:var(--cream);color:var(--ink)}
+.features .sub{color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+@media(max-width:960px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.fcard{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:0 2px 8px rgba(16,35,28,.06);border:1px solid rgba(16,35,28,.05);transition:.25s}
+.fcard:hover{box-shadow:0 18px 40px rgba(16,35,28,.12);transform:translateY(-4px)}
+.fcard .ico{width:46px;height:46px;border-radius:12px;background:var(--green);display:grid;place-items:center;font-size:21px}
+.fcard h3{font-size:17.5px;margin-top:16px;color:var(--green)}
+.fcard p{font-size:14.5px;color:var(--muted);margin-top:8px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}}
+.plan{background:rgba(247,243,232,.04);border:1px solid rgba(247,243,232,.1);border-radius:22px;padding:36px;display:flex;flex-direction:column}
+.plan.hot{background:var(--cream);color:var(--ink);position:relative;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.plan.hot .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--green);font-size:12px;font-weight:900;padding:6px 18px;border-radius:999px;letter-spacing:.06em}
+.plan h3{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.plan .amount{margin-top:14px;font-family:Georgia,serif}
+.plan .amount b{font-size:44px;font-weight:900}
+.plan .amount span{font-size:14px;opacity:.6}
+.plan ul{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px;font-size:14.5px;flex:1}
+.plan li{padding-left:28px;position:relative}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:900}
+.plan.hot li:before{color:var(--green)}
+.plan .btn{margin-top:28px;text-align:center}
+.plan.hot .btn{background:var(--green);color:var(--cream)}
+.plan:not(.hot) .btn{border:1.5px solid rgba(247,243,232,.25)}
+.plan:not(.hot) .btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* testimonials */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+.quote{background:rgba(247,243,232,.04);border:1px solid rgba(247,243,232,.09);border-radius:var(--radius);padding:30px;font-size:15px}
+.quote p{opacity:.85;font-style:italic}
+.quote .who{margin-top:20px;display:flex;align-items:center;gap:12px;font-style:normal}
+.quote .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-family:Georgia,serif;color:var(--green)}
+.quote .who b{display:block;font-size:14px}
+.quote .who span{font-size:12.5px;opacity:.55}
+.stars{color:var(--gold);letter-spacing:2px;margin-bottom:14px;font-size:14px}
+
+/* faq */
+.faq{max-width:760px;margin:56px auto 0}
+.qa{border:1px solid rgba(247,243,232,.1);border-radius:14px;margin-bottom:12px;overflow:hidden;background:rgba(247,243,232,.03)}
+.qa button{width:100%;background:none;border:0;color:var(--cream);font-size:16px;font-weight:700;text-align:left;padding:20px 24px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:inherit}
+.qa .plus{color:var(--gold);font-size:22px;transition:.25s;flex-shrink:0}
+.qa.open .plus{transform:rotate(45deg)}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:14.5px;opacity:.75}
+.qa.open .a{max-height:220px}
+.qa .a div{padding:0 24px 20px}
+
+/* final cta */
+.final{padding:0 0 110px}
+.final .card{background:linear-gradient(135deg,var(--gold),#d9a63a);color:var(--green);border-radius:28px;padding:70px 40px;text-align:center;position:relative;overflow:hidden}
+.final .card:before{content:"K";position:absolute;right:-30px;bottom:-90px;font-family:Georgia,serif;font-size:340px;font-weight:900;opacity:.08}
+.final h2{font-size:clamp(30px,4.5vw,48px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.final p{margin-top:14px;font-weight:600;opacity:.8;font-size:17px}
+.final .btn{margin-top:32px;background:var(--green);color:var(--cream);font-size:17px}
+.final .btn:hover{filter:brightness(1.25)}
+
+footer{border-top:1px solid rgba(247,243,232,.08);padding:44px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .links{display:flex;gap:22px;opacity:.6}
+footer .links a:hover{color:var(--gold)}
+footer .copy{opacity:.45}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="k">K</span>Kuza</a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-gold app-link" href="#">Build my store free</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="pill">Kuza — Swahili for “grow” 🌱</span>
+    <h1>Your business deserves a real online store. <em>Not next month. Today.</em></h1>
+    <p class="lead">Describe your business — or upload a design you love — and Kuza's AI builds the whole thing: stunning design, product catalog, cart, <b>M-Pesa checkout</b> and Google-ready SEO. No code. No developer. Works from your phone.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold app-link" href="#">Build my store — it's free →</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+    <p class="hero-note">Free to build · No credit card · Live in minutes</p>
+
+    <div class="mockwrap reveal">
+      <div class="browser">
+        <div class="bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">🔒 kuza.app/s/zawadi-naturals</span>
+        </div>
+        <div class="storefront">
+          <div class="sf-main">
+            <span class="sf-badge">FREE DELIVERY IN NAIROBI THIS WEEK 🎉</span>
+            <h3>Your skin already knows.</h3>
+            <p>Zawadi Naturals makes handmade scrubs with honest ingredients. Loved in Nairobi, shipped countrywide.</p>
+            <span class="sf-cta">Shop now</span>
+            <div class="sf-grid">
+              <div class="sf-card"><div class="sf-thumb"></div><b>Shea Body Scrub</b><span>KES 850</span></div>
+              <div class="sf-card"><div class="sf-thumb" style="background:linear-gradient(135deg,#1a2238,#d4af37)"></div><b>Glow Serum</b><span>KES 1,500</span></div>
+            </div>
+          </div>
+          <aside class="sf-side">
+            <span class="title">✨ Edit by typing</span>
+            <div class="chat">
+              <span class="msg you">Make the buttons gold</span>
+              <span class="msg kuza">Done — your buttons are now gold. ✓</span>
+              <span class="msg you">Add free delivery announcement</span>
+              <span class="msg kuza">Done — announcement bar added. ✓</span>
+              <span class="msg you">Make it feel more premium</span>
+              <span class="msg kuza"><span class="typing"><i></i><i></i><i></i></span></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><b>~3 min</b><span>from idea to live preview</span></div>
+    <div class="stat reveal"><b>M-Pesa</b><span>STK push checkout, built in</span></div>
+    <div class="stat reveal"><b>100%</b><span>of stores ship SEO-ready</span></div>
+    <div class="stat reveal"><b>KES 0</b><span>to build &amp; preview your store</span></div>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="kicker"><span class="pill">The old way vs. the Kuza way</span></div>
+    <h2 class="h2">Getting online shouldn't cost <span class="g">KES 80,000 and six weeks.</span></h2>
+    <div class="split">
+      <div class="panel bad reveal">
+        <h3>😩 Hiring it out</h3>
+        <ul>
+          <li>KES 40,000–150,000 for a basic site</li>
+          <li>Weeks of back-and-forth on WhatsApp</li>
+          <li>“Can you make a small change?” costs extra — every time</li>
+          <li>M-Pesa integration billed as an “add-on”</li>
+          <li>SEO? That's another invoice</li>
+          <li>Developer disappears after handover</li>
+        </ul>
+        <p class="price-tag">Typical cost: KES 80,000+ and 4–6 weeks</p>
+      </div>
+      <div class="panel good reveal">
+        <h3>⚡ With Kuza</h3>
+        <ul>
+          <li>Describe your business in one sentence — AI builds everything</li>
+          <li>Live preview in about 3 minutes</li>
+          <li>Change anything yourself, just by typing</li>
+          <li>M-Pesa STK push checkout from day one</li>
+          <li>SEO, sitemaps &amp; Google-rich results — automatic</li>
+          <li>eTIMS-ready receipts for KRA compliance</li>
+        </ul>
+        <p class="price-tag">Cost: free to build. Live today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker"><span class="pill">How it works</span></div>
+    <h2 class="h2">Three steps. <span class="g">Zero code.</span></h2>
+    <p class="sub">If you can send a WhatsApp message, you can build your store on Kuza.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>Tell Kuza about your business</h3>
+        <p>Answer a few plain-language questions — or upload a screenshot of any design you love and Kuza matches its look, color for color.</p>
+        <div class="eg">“I sell handmade scrubs in Nairobi.”</div>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h3>Watch your store appear</h3>
+        <p>AI designs your site, writes your copy, stocks a starter catalog and bakes in SEO. You get a live preview in minutes — then refine it by typing.</p>
+        <div class="eg">“Make the buttons gold.” → Done. ✓</div>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h3>Go live &amp; get paid</h3>
+        <p>One click to publish. Customers pay by M-Pesa STK push straight to your Till or Paybill. You just share your link.</p>
+        <div class="eg">📱 Payment received — KES 1,500 ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="kicker"><span class="pill" style="border-color:rgba(11,61,46,.25);color:var(--green)">Everything included</span></div>
+    <h2 class="h2" style="color:var(--green)">A complete business online.<br>Not just a pretty page.</h2>
+    <p class="sub">Most website builders give you a brochure. Kuza gives you a working shop — catalog, cart, payments, orders and the marketing engine to get found.</p>
+    <div class="fgrid">
+      <div class="fcard reveal"><div class="ico">🖼️</div><h3>Start from any design image</h3><p>Screenshot a site you admire or a Pinterest mockup. Kuza reads the layout and colors and matches them — not a generic reinterpretation.</p></div>
+      <div class="fcard reveal"><div class="ico">📱</div><h3>M-Pesa built in, not bolted on</h3><p>STK push checkout with your Till or Paybill, plus eTIMS-ready receipt records for KRA. Cards available for cross-border sales.</p></div>
+      <div class="fcard reveal"><div class="ico">🔍</div><h3>SEO from the first line of code</h3><p>Meta titles, product structured data, sitemaps, alt text and fast pages. Every store ships ready to rank on Google — automatically.</p></div>
+      <div class="fcard reveal"><div class="ico">💬</div><h3>Edit by typing, not coding</h3><p>“Change the headline.” “Dark mode.” “Rounder corners.” Type it, see it change instantly. There is no code for you to touch.</p></div>
+      <div class="fcard reveal"><div class="ico">📦</div><h3>Real backend from day one</h3><p>Products, categories, stock, orders and payment status — managed from a dashboard simple enough to run from your phone.</p></div>
+      <div class="fcard reveal"><div class="ico">🚀</div><h3>Live wherever you want</h3><p>Instant Kuza hosting with one click — or download your site as a package for your own cPanel host, with a step-by-step upload guide.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="kicker"><span class="pill">Simple pricing</span></div>
+    <h2 class="h2">Free to build. <span class="g">Pay when you grow.</span></h2>
+    <p class="sub">Start selling before you spend a shilling. Upgrade when the orders come in.</p>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Starter</h3>
+        <div class="amount"><b>Free</b></div>
+        <ul>
+          <li>1 store, live on a kuza.app link</li>
+          <li>AI design + copy generation</li>
+          <li>Up to 10 products</li>
+          <li>M-Pesa checkout (demo mode)</li>
+          <li>WhatsApp order button</li>
+          <li>Full SEO out of the box</li>
+        </ul>
+        <a class="btn app-link" href="#">Start free</a>
+      </div>
+      <div class="plan hot reveal">
+        <span class="tag">MOST POPULAR</span>
+        <h3>Biashara</h3>
+        <div class="amount"><b>KES 1,500</b><span>/month</span></div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Live M-Pesa payments to your Till/Paybill</li>
+          <li>Unlimited products &amp; orders</li>
+          <li>Custom domain (yourshop.co.ke)</li>
+          <li>eTIMS-ready receipts for KRA</li>
+          <li>Unlimited “edit by typing” changes</li>
+          <li>Priority WhatsApp support</li>
+        </ul>
+        <a class="btn app-link" href="#">Start selling →</a>
+      </div>
+      <div class="plan reveal">
+        <h3>Agency</h3>
+        <div class="amount"><b>KES 7,500</b><span>/month</span></div>
+        <ul>
+          <li>Everything in Biashara</li>
+          <li>Up to 20 client stores, one login</li>
+          <li>White-label (your brand, not ours)</li>
+          <li>cPanel export for client hosting</li>
+          <li>Client billing ready</li>
+          <li>Dedicated support</li>
+        </ul>
+        <a class="btn app-link" href="#">Build for clients</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker"><span class="pill">Made for hustlers, by builders</span></div>
+    <h2 class="h2">Built by people who've launched <span class="g">dozens of Kenyan stores</span> by hand.</h2>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>“I typed one sentence about my scrub business and had a store I was proud to share the same afternoon. Customers pay on M-Pesa and I see it instantly.”</p>
+        <div class="who"><span class="av" style="background:#e8b64c">Z</span><span><b>Zawadi M.</b><span>Skincare, Nairobi</span></span></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>“I uploaded a screenshot of a site I loved and Kuza matched it — same colors, same feel, but with my products. My clients think I hired an agency.”</p>
+        <div class="who"><span class="av" style="background:#c1502e;color:#fff">D</span><span><b>David K.</b><span>Fashion, Mombasa</span></span></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        <p>“As an agency we deliver client stores 10× faster now. What took my team three weeks takes an afternoon — and clients can make their own small edits.”</p>
+        <div class="who"><span class="av" style="background:#7c5cff;color:#fff">W</span><span><b>Wanjiru A.</b><span>Digital agency, Nakuru</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker"><span class="pill">Questions, answered</span></div>
+    <h2 class="h2">Everything you're <span class="g">wondering.</span></h2>
+    <div class="faq">
+      <div class="qa"><button>Do I need to know anything about websites?<span class="plus">+</span></button><div class="a"><div>No. If you can answer “what's your business called?” and “what do you sell?”, you can build on Kuza. You'll never see code, hosting panels or technical settings — everything is plain language.</div></div></div>
+      <div class="qa"><button>How does M-Pesa payment work?<span class="plus">+</span></button><div class="a"><div>Enter your Till or Paybill number in your dashboard. When a customer checks out, they get an STK push prompt on their phone, enter their PIN, and the order is marked paid in your dashboard automatically — with an eTIMS-ready receipt record for KRA.</div></div></div>
+      <div class="qa"><button>Can I really upload a design and have Kuza match it?<span class="plus">+</span></button><div class="a"><div>Yes. Upload any screenshot or mockup — Kuza reads its color palette and style, confirms what it sees with you in plain language, then builds your store around those exact colors. Fidelity to your reference is our top quality bar.</div></div></div>
+      <div class="qa"><button>What if I already have hosting or a domain?<span class="plus">+</span></button><div class="a"><div>Both work. Connect your own domain to Kuza hosting, or download your site as a ready-to-upload package with a numbered, screenshot-style guide for cPanel hosts like Truehost, HostPinnacle and Safaricom hosting.</div></div></div>
+      <div class="qa"><button>Will my store show up on Google?<span class="plus">+</span></button><div class="a"><div>Every Kuza store ships with semantic pages, meta titles and descriptions, product structured data (eligible for Google rich results), an XML sitemap and fast load times — the SEO work agencies charge extra for, done automatically.</div></div></div>
+      <div class="qa"><button>Is it really free to start?<span class="plus">+</span></button><div class="a"><div>Yes — building, previewing and publishing your first store costs nothing, no credit card required. You upgrade only when you want live M-Pesa payouts, a custom domain and unlimited products.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="card reveal">
+      <h2>Your store could be live<br>before lunch.</h2>
+      <p>Join the entrepreneurs building real online businesses with Kuza.</p>
+      <a class="btn app-link" href="#">Build my store free →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="k">K</span>Kuza</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/kenikiara/kuza" target="_blank">GitHub</a>
+    </div>
+    <span class="copy">© 2026 Kuza · Built for African entrepreneurs · M-Pesa ready · SEO first</span>
+  </div>
+</footer>
+
+<script>
+// Single place to point every CTA at the live app.
+const APP_URL = "https://github.com/kenikiara/kuza";
+document.querySelectorAll(".app-link").forEach(a => a.href = APP_URL);
+
+// FAQ accordion
+document.querySelectorAll(".qa button").forEach(btn => {
+  btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
