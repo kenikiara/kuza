@@ -2,6 +2,8 @@
 
 Kuza takes a non-technical business owner from *"I have an idea"* to a **live, SEO-ready online store with M-Pesa checkout** — with zero code. Built from the spec in [kuza-mega-prompt.md](kuza-mega-prompt.md).
 
+**🚀 Live app:** https://kuza-two.vercel.app · **🌍 Marketing site:** https://kenikiara.github.io/kuza/
+
 ## Quick start
 
 ```bash

@@ -16,6 +16,33 @@ export function mpesaConfigured(): boolean {
   );
 }
 
+// Simulation-mode settlement: ~4 seconds after checkout (as if the customer
+// approved the STK prompt), the first status poll flips the order to paid.
+export async function confirmSimulatedPayment(order: {
+  id: string;
+  status: string;
+  paymentMethod: string;
+  createdAt: Date;
+}): Promise<boolean> {
+  if (
+    mpesaConfigured() ||
+    order.status !== "pending" ||
+    order.paymentMethod !== "mpesa" ||
+    Date.now() - new Date(order.createdAt).getTime() < 4000
+  ) {
+    return false;
+  }
+  await db.order.update({
+    where: { id: order.id },
+    data: {
+      status: "paid",
+      mpesaRef: `SIM-${Date.now().toString(36).toUpperCase()}`,
+      receiptNumber: `RCP-${Date.now().toString(36).toUpperCase()}`,
+    },
+  });
+  return true;
+}
+
 async function getAccessToken(): Promise<string> {
   const auth = Buffer.from(
     `${process.env.MPESA_CONSUMER_KEY}:${process.env.MPESA_CONSUMER_SECRET}`
@@ -46,23 +73,11 @@ export async function stkPush(opts: {
   const phone = normalizePhone(opts.phone);
 
   if (!mpesaConfigured()) {
-    // Simulation mode: confirm the payment after a short delay, like a real
-    // customer approving the STK prompt on their phone.
+    // Simulation mode: the payment is confirmed lazily by
+    // confirmSimulatedPayment() when the customer's status page polls —
+    // serverless-safe (no background timers, which don't survive a
+    // function's response on platforms like Vercel).
     const ref = `SIM-${Date.now().toString(36).toUpperCase()}`;
-    setTimeout(async () => {
-      try {
-        await db.order.update({
-          where: { id: opts.orderId },
-          data: {
-            status: "paid",
-            mpesaRef: ref,
-            receiptNumber: `RCP-${Date.now().toString(36).toUpperCase()}`,
-          },
-        });
-      } catch {
-        // order may have been deleted; nothing to do
-      }
-    }, 4000);
     return { mode: "simulated", checkoutRequestId: ref };
   }
 
